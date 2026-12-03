@@ -243,6 +243,9 @@ namespace StoreHugs\Integration;
  *     title: string|null,
  *     image: string|null,
  *     quantity: int,
+ *     isPreorder: bool,
+ *     availableOn: string|null,
+ *     requiresPrepayment: bool,
  *     unitPrice: Money,
  *     lineTotal: Money,
  * }
@@ -385,6 +388,7 @@ namespace StoreHugs\Integration;
  *         title: string|null,
  *         sku: string|null,
  *         quantity: int,
+ *         isPreorder: bool,
  *         unitPrice: Money,
  *         total: Money,
  *     }>,
