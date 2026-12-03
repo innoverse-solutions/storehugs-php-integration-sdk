@@ -356,4 +356,21 @@ final class AdminClientTest extends TestCase
         $this->assertSame('Fri, 13 Nov 2026 10:00:00 GMT', $client->request(2)->getHeaderLine('If-Unmodified-Since'));
         $this->assertSame('DELETE', $client->request(3)->getMethod());
     }
+
+    public function test_a_product_is_marked_coming_soon_by_its_stock_status_with_its_pre_order_fields_read_back(): void
+    {
+        $client = new FakeClient(
+            FakeClient::json(['data' => [['id' => 4, 'sku' => 'CONSOLE', 'manageStock' => false, 'stockQuantity' => 0, 'stockStatus' => 'coming_soon', 'updatedAt' => '2026-12-04T10:00:00+00:00']]]),
+            FakeClient::json(['data' => ['id' => 4, 'stockStatus' => 'coming_soon', 'availableOn' => '2027-03-01', 'allowsPreorder' => true]]),
+        );
+        $admin = new AdminClient('sa_live_x', http: $client->options());
+
+        $result = $admin->setInventory([['sku' => 'CONSOLE', 'stockStatus' => 'coming_soon']]);
+        $product = $admin->products->get(4);
+
+        $this->assertSame(['items' => [['sku' => 'CONSOLE', 'stockStatus' => 'coming_soon']]], $client->body(0));
+        $this->assertSame('coming_soon', $result[0]['stockStatus']);
+        $this->assertSame('2027-03-01', $product['availableOn']);
+        $this->assertTrue($product['allowsPreorder']);
+    }
 }
