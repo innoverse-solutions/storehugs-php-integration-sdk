@@ -14,7 +14,8 @@ use StoreHugs\Integration\Schemas;
  * The shop's other currencies and their exchange rates, by currency code
  * (a plan that includes multiple currencies, else 403 `plan_required`). A
  * rate is what one unit of the shop's own currency, a page's
- * `meta.baseCurrency`, is worth in it.
+ * `meta.baseCurrency`, is worth in it. A page's `meta.showBaseCurrency` is
+ * false when the merchant hides that currency from shoppers.
  *
  * @phpstan-import-type AdminCurrency from Schemas
  * @phpstan-import-type CurrencyInput from Schemas
@@ -27,10 +28,11 @@ final class Currencies extends Resource
 {
     /**
      * One page (`limit` up to 100), with the shop's own currency in
-     * `meta.baseCurrency`.
+     * `meta.baseCurrency` and whether shoppers see it in
+     * `meta.showBaseCurrency`.
      *
      * @param  CurrencyListQuery  $query
-     * @return array{data: list<AdminCurrency>, links: CursorPageLinks, meta: array{path: string, perPage: int, nextCursor: string|null, prevCursor: string|null, baseCurrency: string}}
+     * @return array{data: list<AdminCurrency>, links: CursorPageLinks, meta: array{path: string, perPage: int, nextCursor: string|null, prevCursor: string|null, baseCurrency: string, showBaseCurrency: bool}}
      *
      * @throws IntegrationApiException
      * @throws ClientExceptionInterface A network error that outlasted the retries.

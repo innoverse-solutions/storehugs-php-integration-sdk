@@ -103,6 +103,7 @@ namespace StoreHugs\Integration;
  *         exchangeRate: float|int,
  *         isBase: bool,
  *     }>,
+ *     showsBaseCurrency: bool,
  *     pricesIncludeTax: bool,
  *     paymentMethods: list<array{
  *         id: string,
@@ -414,6 +415,7 @@ namespace StoreHugs\Integration;
  *     storefrontUrl: string,
  *     isLive: bool,
  *     currency: string,
+ *     showBaseCurrency: bool,
  *     defaultLanguage: string,
  *     languages: list<string>,
  *     timezone: string|null,

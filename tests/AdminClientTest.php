@@ -336,7 +336,7 @@ final class AdminClientTest extends TestCase
     {
         $eur = ['id' => 3, 'code' => 'EUR', 'exchangeRate' => 0.92, 'isEnabled' => true, 'createdAt' => null, 'updatedAt' => null];
         $client = new FakeClient(
-            FakeClient::json(['data' => [$eur], 'links' => [], 'meta' => ['nextCursor' => null, 'baseCurrency' => 'USD']]),
+            FakeClient::json(['data' => [$eur], 'links' => [], 'meta' => ['nextCursor' => null, 'baseCurrency' => 'USD', 'showBaseCurrency' => false]]),
             FakeClient::json(['data' => $eur], 201),
             FakeClient::json(['data' => [...$eur, 'exchangeRate' => 0.95]]),
             FakeClient::json(null, 204),
@@ -349,6 +349,7 @@ final class AdminClientTest extends TestCase
         $admin->currencies->delete('EUR');
 
         $this->assertSame('USD', $page['meta']['baseCurrency']);
+        $this->assertFalse($page['meta']['showBaseCurrency']);
         $this->assertSame(0.95, $changed['exchangeRate']);
         $this->assertSame(['code' => 'EUR', 'exchangeRate' => 0.92], $client->body(1));
         $this->assertSame('PATCH', $client->request(2)->getMethod());
