@@ -374,4 +374,23 @@ final class AdminClientTest extends TestCase
         $this->assertSame('2027-03-01', $product['availableOn']);
         $this->assertTrue($product['allowsPreorder']);
     }
+
+    public function test_a_product_video_is_set_read_back_and_removed_with_null(): void
+    {
+        $url = 'https://youtu.be/dQw4w9WgXcQ';
+        $client = new FakeClient(
+            FakeClient::json(['data' => ['id' => 4, 'videoUrl' => $url], 'warnings' => []]),
+            FakeClient::json(['data' => ['id' => 4, 'videoUrl' => $url]]),
+            FakeClient::json(['data' => ['id' => 4, 'videoUrl' => null], 'warnings' => []]),
+        );
+        $admin = new AdminClient('sa_live_x', http: $client->options());
+
+        $admin->products->update(4, ['videoUrl' => $url]);
+        $product = $admin->products->get(4);
+        $admin->products->update(4, ['videoUrl' => null]);
+
+        $this->assertSame(['videoUrl' => $url], $client->body(0));
+        $this->assertSame($url, $product['videoUrl']);
+        $this->assertSame(['videoUrl' => null], $client->body(2));
+    }
 }
